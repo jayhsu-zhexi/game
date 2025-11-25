@@ -215,6 +215,199 @@ function stopBackgroundMusic() {
     }
 }
 
+// ===== 隨機題目生成器 =====
+
+// 生成隨機數
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// 生成錯誤選項（確保不重複且不等於正確答案）
+function generateWrongOptions(correctAnswer, count, min, max) {
+    const options = new Set();
+    options.add(correctAnswer);
+
+    while (options.size < count + 1) {
+        const wrongAnswer = randomInt(min, max);
+        if (wrongAnswer !== correctAnswer) {
+            options.add(wrongAnswer);
+        }
+    }
+
+    const optionsArray = Array.from(options);
+    return optionsArray;
+}
+
+// 關卡1：10以內加減法
+function generateLevel1Question() {
+    const isAddition = Math.random() > 0.5;
+
+    if (isAddition) {
+        const a = randomInt(1, 9);
+        const b = randomInt(1, 10 - a);
+        const answer = a + b;
+        return {
+            question: `${a} + ${b} = ?`,
+            answer: answer,
+            options: generateWrongOptions(answer, 3, 1, 10)
+        };
+    } else {
+        const a = randomInt(2, 10);
+        const b = randomInt(1, a - 1);
+        const answer = a - b;
+        return {
+            question: `${a} - ${b} = ?`,
+            answer: answer,
+            options: generateWrongOptions(answer, 3, 1, 10)
+        };
+    }
+}
+
+// 關卡2：20以內加減法
+function generateLevel2Question() {
+    const isAddition = Math.random() > 0.5;
+
+    if (isAddition) {
+        const a = randomInt(10, 15);
+        const b = randomInt(1, 20 - a);
+        const answer = a + b;
+        return {
+            question: `${a} + ${b} = ?`,
+            answer: answer,
+            options: generateWrongOptions(answer, 3, 10, 20)
+        };
+    } else {
+        const a = randomInt(11, 20);
+        const b = randomInt(1, a - 10);
+        const answer = a - b;
+        return {
+            question: `${a} - ${b} = ?`,
+            answer: answer,
+            options: generateWrongOptions(answer, 3, 5, 20)
+        };
+    }
+}
+
+// 關卡3：比大小
+function generateLevel3Question() {
+    const a = randomInt(10, 50);
+    const b = randomInt(10, 50);
+
+    let answer;
+    if (a > b) answer = '>';
+    else if (a < b) answer = '<';
+    else answer = '=';
+
+    return {
+        question: `${a} ○ ${b}<br><small>選擇正確的符號</small>`,
+        answer: answer,
+        options: ['>', '<', '=', '≠']
+    };
+}
+
+// 關卡4：簡單乘法
+function generateLevel4Question() {
+    const multipliers = [2, 5];
+    const multiplier = multipliers[randomInt(0, 1)];
+    const multiplicand = randomInt(2, 6);
+    const answer = multiplier * multiplicand;
+
+    return {
+        question: `${multiplier} × ${multiplicand} = ?`,
+        answer: answer,
+        options: generateWrongOptions(answer, 3, 4, 30)
+    };
+}
+
+// 關卡5：應用題
+function generateLevel5Question() {
+    const templates = [
+        // 加法應用題
+        {
+            type: 'addition',
+            emojis: ['🍬', '🍎', '🌸', '⚽', '📚'],
+            names: ['小明', '小華', '小美', '小強', '小芳'],
+            actions: ['又給他', '又拿到', '又買了', '又找到', '又收到']
+        },
+        // 減法應用題
+        {
+            type: 'subtraction',
+            emojis: ['🐦', '🚗', '🍪', '🎈', '✏️'],
+            names: ['樹上', '停車場', '盒子裡', '天空中', '筆筒裡'],
+            actions: ['飛走了', '開走了', '吃掉了', '飛走了', '用掉了']
+        },
+        // 乘法應用題
+        {
+            type: 'multiplication',
+            emojis: ['✏️', '🍎', '💺', '🚗', '📦'],
+            containers: ['盒', '籃', '排', '組', '箱'],
+            items: ['支筆', '顆蘋果', '個座位', '輛車', '個玩具']
+        }
+    ];
+
+    const template = templates[randomInt(0, 2)];
+
+    if (template.type === 'addition') {
+        const emoji = template.emojis[randomInt(0, template.emojis.length - 1)];
+        const name = template.names[randomInt(0, template.names.length - 1)];
+        const action = template.actions[randomInt(0, template.actions.length - 1)];
+        const a = randomInt(3, 10);
+        const b = randomInt(2, 8);
+        const answer = a + b;
+
+        return {
+            question: `${name}有${a}顆${emoji}<br>${action}${b}顆<br>現在有幾顆？`,
+            answer: answer,
+            options: generateWrongOptions(answer, 3, 5, 20)
+        };
+    } else if (template.type === 'subtraction') {
+        const emoji = template.emojis[randomInt(0, template.emojis.length - 1)];
+        const place = template.names[randomInt(0, template.names.length - 1)];
+        const action = template.actions[randomInt(0, template.actions.length - 1)];
+        const a = randomInt(8, 15);
+        const b = randomInt(2, a - 3);
+        const answer = a - b;
+
+        return {
+            question: `${place}有${a}隻${emoji}<br>${action}${b}隻<br>還剩幾隻？`,
+            answer: answer,
+            options: generateWrongOptions(answer, 3, 2, 15)
+        };
+    } else {
+        const emoji = template.emojis[randomInt(0, template.emojis.length - 1)];
+        const container = template.containers[randomInt(0, template.containers.length - 1)];
+        const item = template.items[randomInt(0, template.items.length - 1)];
+        const perContainer = randomInt(2, 5);
+        const numContainers = randomInt(2, 5);
+        const answer = perContainer * numContainers;
+
+        return {
+            question: `每${container}有${perContainer}${item}${emoji}<br>有${numContainers}${container}<br>共有幾${item}？`,
+            answer: answer,
+            options: generateWrongOptions(answer, 3, 4, 25)
+        };
+    }
+}
+
+// 生成關卡題目
+function generateQuestionsForLevel(levelId, count = 8) {
+    const questions = [];
+    const generators = {
+        1: generateLevel1Question,
+        2: generateLevel2Question,
+        3: generateLevel3Question,
+        4: generateLevel4Question,
+        5: generateLevel5Question
+    };
+
+    const generator = generators[levelId];
+    for (let i = 0; i < count; i++) {
+        questions.push(generator());
+    }
+
+    return questions;
+}
+
 // ===== 關卡配置 =====
 const levels = [
     {
@@ -222,80 +415,35 @@ const levels = [
         name: '森林冒險',
         icon: '🌲',
         description: '10以內加減法',
-        questions: [
-            { question: '3 + 4 = ?', answer: 7, options: [7, 6, 8, 5] },
-            { question: '8 - 3 = ?', answer: 5, options: [5, 4, 6, 3] },
-            { question: '2 + 5 = ?', answer: 7, options: [7, 8, 6, 9] },
-            { question: '9 - 4 = ?', answer: 5, options: [5, 6, 4, 3] },
-            { question: '6 + 3 = ?', answer: 9, options: [9, 8, 10, 7] },
-            { question: '10 - 7 = ?', answer: 3, options: [3, 4, 2, 5] },
-            { question: '4 + 4 = ?', answer: 8, options: [8, 7, 9, 6] },
-            { question: '7 - 2 = ?', answer: 5, options: [5, 6, 4, 3] }
-        ]
+        questionCount: 8
     },
     {
         id: 2,
         name: '海洋探險',
         icon: '🌊',
         description: '20以內加減法',
-        questions: [
-            { question: '12 + 5 = ?', answer: 17, options: [17, 16, 18, 15] },
-            { question: '18 - 6 = ?', answer: 12, options: [12, 11, 13, 10] },
-            { question: '14 + 3 = ?', answer: 17, options: [17, 16, 18, 15] },
-            { question: '19 - 8 = ?', answer: 11, options: [11, 12, 10, 9] },
-            { question: '11 + 7 = ?', answer: 18, options: [18, 17, 19, 16] },
-            { question: '16 - 9 = ?', answer: 7, options: [7, 8, 6, 9] },
-            { question: '13 + 6 = ?', answer: 19, options: [19, 18, 20, 17] },
-            { question: '20 - 12 = ?', answer: 8, options: [8, 9, 7, 10] }
-        ]
+        questionCount: 8
     },
     {
         id: 3,
         name: '太空旅行',
         icon: '🚀',
         description: '比大小',
-        questions: [
-            { question: '23 ○ 19<br><small>選擇正確的符號</small>', answer: '>', options: ['>', '<', '=', '≠'] },
-            { question: '15 ○ 18<br><small>選擇正確的符號</small>', answer: '<', options: ['<', '>', '=', '≠'] },
-            { question: '27 ○ 27<br><small>選擇正確的符號</small>', answer: '=', options: ['=', '>', '<', '≠'] },
-            { question: '34 ○ 29<br><small>選擇正確的符號</small>', answer: '>', options: ['>', '<', '=', '≠'] },
-            { question: '21 ○ 25<br><small>選擇正確的符號</small>', answer: '<', options: ['<', '>', '=', '≠'] },
-            { question: '40 ○ 40<br><small>選擇正確的符號</small>', answer: '=', options: ['=', '>', '<', '≠'] },
-            { question: '38 ○ 32<br><small>選擇正確的符號</small>', answer: '>', options: ['>', '<', '=', '≠'] },
-            { question: '17 ○ 22<br><small>選擇正確的符號</small>', answer: '<', options: ['<', '>', '=', '≠'] }
-        ]
+        questionCount: 8
     },
     {
         id: 4,
         name: '城堡挑戰',
         icon: '🏰',
         description: '簡單乘法',
-        questions: [
-            { question: '2 × 3 = ?', answer: 6, options: [6, 5, 7, 4] },
-            { question: '5 × 2 = ?', answer: 10, options: [10, 8, 12, 9] },
-            { question: '2 × 4 = ?', answer: 8, options: [8, 6, 10, 7] },
-            { question: '5 × 3 = ?', answer: 15, options: [15, 12, 18, 10] },
-            { question: '2 × 5 = ?', answer: 10, options: [10, 8, 12, 9] },
-            { question: '5 × 4 = ?', answer: 20, options: [20, 15, 25, 18] },
-            { question: '2 × 6 = ?', answer: 12, options: [12, 10, 14, 11] },
-            { question: '5 × 5 = ?', answer: 25, options: [25, 20, 30, 15] }
-        ]
+        questionCount: 8
     },
     {
         id: 5,
         name: '魔法王國',
         icon: '🎪',
         description: '應用題',
-        questions: [
-            { question: '小明有5顆糖🍬<br>媽媽又給他3顆<br>現在有幾顆？', answer: 8, options: [8, 7, 9, 6] },
-            { question: '樹上有10隻鳥🐦<br>飛走了4隻<br>還剩幾隻？', answer: 6, options: [6, 5, 7, 4] },
-            { question: '籃子裡有7顆蘋果🍎<br>又放進5顆<br>共有幾顆？', answer: 12, options: [12, 11, 13, 10] },
-            { question: '小華有15元💰<br>買東西花了8元<br>還剩幾元？', answer: 7, options: [7, 8, 6, 9] },
-            { question: '每盒有2支筆✏️<br>買了4盒<br>共有幾支筆？', answer: 8, options: [8, 6, 10, 7] },
-            { question: '停車場有12輛車🚗<br>開走了5輛<br>還剩幾輛？', answer: 7, options: [7, 6, 8, 5] },
-            { question: '花園裡有9朵花🌸<br>又開了6朵<br>共有幾朵？', answer: 15, options: [15, 14, 16, 13] },
-            { question: '每排有5個座位💺<br>有3排<br>共有幾個座位？', answer: 15, options: [15, 12, 18, 10] }
-        ]
+        questionCount: 8
     }
 ];
 
@@ -402,6 +550,10 @@ function startLevel(levelId) {
     gameState.score = 0;
     gameState.lives = 3;
     gameState.combo = 0;
+
+    // 生成隨機題目
+    const level = levels[levelId - 1];
+    level.questions = generateQuestionsForLevel(levelId, level.questionCount);
 
     updateGameDisplay();
     loadQuestion();
