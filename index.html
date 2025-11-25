@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數學冒險島 - 小學2年級數學遊戲</title>
+    <meta name="description" content="專為小學2年級設計的趣味數學遊戲，包含加減法、乘法和應用題，讓學習變得更有趣！">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 開始畫面 -->
+    <div id="startScreen" class="screen active">
+        <div class="stars-background"></div>
+        <div class="container">
+            <h1 class="game-title">
+                <span class="title-icon">🏝️</span>
+                數學冒險島
+                <span class="title-icon">✨</span>
+            </h1>
+            <p class="subtitle">小學2年級數學遊戲</p>
+            <div class="high-score-display">
+                <span class="trophy-icon">🏆</span>
+                最高分：<span id="highScoreDisplay">0</span>
+            </div>
+            <button id="startBtn" class="btn btn-primary">
+                <span class="btn-icon">🚀</span>
+                開始冒險
+            </button>
+            <div class="sound-toggle">
+                <button id="soundToggle" class="sound-btn">
+                    <span id="soundIcon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 關卡選擇畫面 -->
+    <div id="levelSelectScreen" class="screen">
+        <div class="container">
+            <h2 class="screen-title">選擇關卡</h2>
+            <div class="levels-grid" id="levelsGrid">
+                <!-- 動態生成關卡 -->
+            </div>
+            <button id="backToStartBtn" class="btn btn-secondary">返回首頁</button>
+        </div>
+    </div>
+
+    <!-- 遊戲畫面 -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <div class="score-display">
+                <span class="label">分數</span>
+                <span id="scoreDisplay" class="value">0</span>
+            </div>
+            <div class="level-display">
+                <span class="label">關卡</span>
+                <span id="currentLevelDisplay" class="value">1</span>
+            </div>
+            <div class="lives-display" id="livesDisplay">
+                <span class="label">生命</span>
+                <div class="hearts">
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="game-content">
+            <div class="character-container">
+                <div class="character" id="character">🧒</div>
+                <div class="combo-display" id="comboDisplay"></div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number">
+                    第 <span id="questionNumber">1</span> 題
+                </div>
+                <div class="question-text" id="questionText">
+                    <!-- 題目 -->
+                </div>
+                <div class="options-container" id="optionsContainer">
+                    <!-- 選項 -->
+                </div>
+                <button id="hintBtn" class="btn btn-hint">
+                    <span class="btn-icon">💡</span>
+                    提示 (-5分)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 結算畫面 -->
+    <div id="resultScreen" class="screen">
+        <div class="container">
+            <div class="fireworks" id="fireworks"></div>
+            <h2 class="result-title" id="resultTitle">恭喜通關！</h2>
+            <div class="stars-rating" id="starsRating">
+                <!-- 星級評價 -->
+            </div>
+            <div class="final-score">
+                <span class="label">總分</span>
+                <span id="finalScore" class="value">0</span>
+            </div>
+            <div class="encouragement" id="encouragement">
+                <!-- 鼓勵文字 -->
+            </div>
+            <div class="result-buttons">
+                <button id="nextLevelBtn" class="btn btn-primary">
+                    <span class="btn-icon">➡️</span>
+                    下一關
+                </button>
+                <button id="retryBtn" class="btn btn-secondary">
+                    <span class="btn-icon">🔄</span>
+                    重玩本關
+                </button>
+                <button id="backToLevelsBtn" class="btn btn-secondary">
+                    <span class="btn-icon">🏠</span>
+                    關卡選擇
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
